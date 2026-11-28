@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Account and Data Deletion | PumpSync"
-description: "Remove Tandem credentials, manage Apple Health records, and ask about legacy PumpSync metadata."
+description: "Remove Tandem credentials, manage Apple Health records."
 canonical: "https://pumpsync.ericslutz.dev/privacy/data-deletion/"
 navCurrent: "data-deletion"
 innerPage: true
@@ -11,7 +11,7 @@ innerPage: true
   <section class="page-hero">
     <div class="wrap">
       <h1>Account and Data Deletion</h1>
-      <p>Manage the credentials and data stored on your device, in Apple Health, and by earlier service-backed versions.</p>
+      <p>Manage the credentials and data stored on your device and in Apple Health.</p>
     </div>
   </section>
 
@@ -31,12 +31,7 @@ innerPage: true
         <article class="content-block">
           <h2>Delete the app’s local data</h2>
           <p>Remove credentials before deleting the app. Choose Delete App to remove its local app data. The Tandem account and Apple Health records are managed separately.</p>
-        </article>
-
-        <article class="content-block">
-          <h2>Earlier service-backed versions</h2>
-          <p>The hosted service has been retired. For questions about earlier hosted metadata, use <a href="mailto:support@ericslutz.dev?subject=DELETION%20REQUEST%20-%20PumpSync%20Support">Email Deletion Request</a>. If available, open Settings, then Data Handling, and use Copy Installation ID to include the legacy identifier. {{ claims.doNotSend }}</p>
-          <p>If you operated a self-hosted server, contact its administrator to remove records from that server. For legacy App Store billing, <a href="https://support.apple.com/en-us/118428">manage subscriptions through Apple</a>.</p>
+          <p>For help with a deletion request, use the <a href="/support/">support page</a>. {{ claims.doNotSend }}</p>
         </article>
       </div>
     </div>

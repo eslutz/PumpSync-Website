@@ -223,16 +223,15 @@ test("privacy and support pages link to public data deletion instructions", asyn
   assert.match(support, /href="\/privacy\/data-deletion\/"/);
 });
 
-test("public policy distinguishes direct sync from the retired hosted service", async () => {
+test("public policy describes direct sync and device data removal", async () => {
   const privacy = await page("privacy/index.html");
   const deletion = await page("privacy/data-deletion/index.html");
   const home = await page("index.html");
 
   assert.match(privacy, /sends them directly to Tandem over HTTPS/);
   assert.match(privacy, /up to 30 days of sync attempt history/);
-  assert.match(privacy, /hosted Azure service has been retired/);
-  assert.match(deletion, /Copy Installation ID/);
-  assert.doesNotMatch(home, /self-hosted backend options|App Store subscription/);
+  assert.match(deletion, /Remove Account/);
+  for (const html of [home, privacy, deletion]) assert.doesNotMatch(html, /self-hosted backend|service-backed versions|hosted Azure service/);
 });
 
 test("privacy contact path uses support page without direct email", async () => {
@@ -249,10 +248,8 @@ test("support email links use request-specific subjects", async () => {
   const support = await page("support/index.html");
   const deletion = await page("privacy/data-deletion/index.html");
 
-  assert.match(deletion, /Copy Installation ID/);
   assert.match(support, /mailto:support@ericslutz\.dev\?subject=PumpSync%20Support/);
-  assert.match(deletion, /mailto:support@ericslutz\.dev\?subject=DELETION%20REQUEST%20-%20PumpSync%20Support/);
-  assert.doesNotMatch(deletion, /or use the <a href="\/support\/">support page<\/a>/);
+  assert.match(deletion, /href="\/support\/"/);
   assert.doesNotMatch(`${support}\n${deletion}`, /PUMPSYNC%20SUPPORT|PUMPSYNC SUPPORT/);
 });
 
