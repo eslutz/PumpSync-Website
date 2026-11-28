@@ -223,24 +223,16 @@ test("privacy and support pages link to public data deletion instructions", asyn
   assert.match(support, /href="\/privacy\/data-deletion\/"/);
 });
 
-test("privacy policy discloses renewable device-session security data", async () => {
+test("public policy distinguishes direct sync from the retired hosted service", async () => {
   const privacy = await page("privacy/index.html");
   const deletion = await page("privacy/data-deletion/index.html");
+  const home = await page("index.html");
 
-  assert.match(privacy, /device public keys/);
-  assert.match(privacy, /one-way session-token verifiers/);
-  assert.match(privacy, /encrypted App Attest receipts/);
-  assert.match(privacy, /categorical fraud-risk outcomes/);
-  assert.match(privacy, /up to 30 days after that key becomes inactive/);
-  assert.match(privacy, /never used for advertising, cross-app profiling, or tracking/);
-  assert.match(privacy, /self-hosted authentication does not contact or depend on Apple/);
-  assert.match(deletion, /renewable device-session records/);
-  assert.match(deletion, /encrypted App Attest receipts/);
-  assert.match(deletion, /automatically deleted no later than 30 days after the key becomes inactive/);
-  assert.match(privacy, /completion audits are kept for 30 days and then removed by scheduled cleanup/);
-  assert.match(privacy, /preserving entitlement information needed by other installations/);
-  assert.match(deletion, /no original App Store transaction identifiers or deleted record keys/);
-  assert.match(deletion, /Recovery details are removed when deletion finishes/);
+  assert.match(privacy, /sends them directly to Tandem over HTTPS/);
+  assert.match(privacy, /up to 30 days of sync attempt history/);
+  assert.match(privacy, /hosted Azure service has been retired/);
+  assert.match(deletion, /Copy Installation ID/);
+  assert.doesNotMatch(home, /self-hosted backend options|App Store subscription/);
 });
 
 test("privacy contact path uses support page without direct email", async () => {
@@ -257,8 +249,7 @@ test("support email links use request-specific subjects", async () => {
   const support = await page("support/index.html");
   const deletion = await page("privacy/data-deletion/index.html");
 
-  assert.match(deletion, /Tap Delete Data Request\./);
-  assert.match(deletion, /copy the Installation ID\./);
+  assert.match(deletion, /Copy Installation ID/);
   assert.match(support, /mailto:support@ericslutz\.dev\?subject=PumpSync%20Support/);
   assert.match(deletion, /mailto:support@ericslutz\.dev\?subject=DELETION%20REQUEST%20-%20PumpSync%20Support/);
   assert.doesNotMatch(deletion, /or use the <a href="\/support\/">support page<\/a>/);
@@ -271,11 +262,11 @@ test("canonical policy claims render from shared data on required pages", async 
     // supportedSources is the only place the site states which pump services
     // work. The rest of the copy is deliberately vendor-neutral, so if this
     // sentence stops rendering, nothing else says it.
-    "index.html": ["medicalDisclaimer", "healthkitNoAds", "selfHostedDeletion", "supportedSources"],
-    "support/index.html": ["syncTriggers", "keychainStorage", "backendNonPersistence", "medicalDisclaimer", "doNotSend", "supportedSources"],
-    "privacy/index.html": ["syncTriggers", "backendNonPersistence", "healthkitNoAds", "medicalDisclaimer"],
+    "index.html": ["medicalDisclaimer", "healthkitNoAds", "supportedSources"],
+    "support/index.html": ["syncTriggers", "keychainStorage", "localProcessing", "medicalDisclaimer", "doNotSend", "supportedSources"],
+    "privacy/index.html": ["syncTriggers", "keychainStorage", "localProcessing", "healthkitNoAds", "medicalDisclaimer"],
     "terms/index.html": ["syncTriggers"],
-    "privacy/data-deletion/index.html": ["doNotSend", "selfHostedDeletion"],
+    "privacy/data-deletion/index.html": ["doNotSend"],
     "accessibility/index.html": ["doNotSend"],
     "age-suitability/index.html": ["syncTriggers", "medicalDisclaimer"],
   };
@@ -329,8 +320,8 @@ test("rendered pages do not expose stale repo-internal legal paths", async () =>
 test("credential disclosures include validation, sync, and source inspection", async () => {
   const privacy = await page("privacy/index.html");
   const home = await page("index.html");
-  assert.match(privacy, /over HTTPS when validating your pump account, syncing, or inspecting source data/);
-  assert.match(home, /for account validation, sync, and source-data inspection/);
+  assert.match(privacy, /directly to Tandem over HTTPS to validate your account, sync, or inspect source records/);
+  assert.match(home, /directly to Tandem over HTTPS to validate your account, sync, or inspect source records/);
   for (const html of [privacy, home]) {
     assert.doesNotMatch(html, /credentials[^<]*only during an active HTTPS sync request/i);
   }
@@ -339,8 +330,8 @@ test("credential disclosures include validation, sync, and source inspection", a
 test("support describes current inspection access without advertising a demo flow", async () => {
   const support = await page("support/index.html");
   assert.match(support, /currently no supported demo mode in the app/);
-  assert.match(support, /connected service and validated pump account/);
-  assert.match(support, /Settings → Developer → Diagnostics → Inspect source data/);
+  assert.match(support, /validated Tandem account/);
+  assert.match(support, /Settings → Support &amp; Diagnostics → Inspect source data/);
   assert.match(support, /does not save them to Apple Health or change your import history/);
   assert.doesNotMatch(support, /Sample Preview|published demo credentials|demo writes its synthetic|Point the app at the demo server|rollout is pending/);
 });
@@ -349,7 +340,7 @@ test("privacy accurately describes inspection memory and background behavior", a
   const privacy = await page("privacy/index.html");
   assert.match(privacy, /without saving them to Apple Health or persisting them to disk/);
   assert.match(privacy, /Completed records can remain in memory when you leave the inspection screen or the app backgrounds/);
-  assert.match(privacy, /unfinished requests are cancelled/);
+  assert.match(privacy, /unfinished requests are cancelled/i);
   assert.match(privacy, /current connection and pump account before displaying them again/);
   assert.doesNotMatch(privacy, /cleared when the preview closes|Sample Preview|isolated Keychain namespace|rollout pending/);
 });

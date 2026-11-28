@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Account and Data Deletion | PumpSync"
-description: "Step-by-step instructions to delete your pump account credentials, revoke Apple Health access, and request deletion of metadata stored by the PumpSync-hosted backend."
+description: "Remove Tandem credentials, manage Apple Health records, and ask about legacy PumpSync metadata."
 canonical: "https://pumpsync.ericslutz.dev/privacy/data-deletion/"
 navCurrent: "data-deletion"
 innerPage: true
@@ -11,7 +11,7 @@ innerPage: true
   <section class="page-hero">
     <div class="wrap">
       <h1>Account and Data Deletion</h1>
-      <p>The PumpSync-hosted backend stores minimal subscription and installation metadata and does not persist Tandem credentials, Tandem tokens, raw Tandem events, or normalized Tandem samples.</p>
+      <p>Manage the credentials and data stored on your device, in Apple Health, and by earlier service-backed versions.</p>
     </div>
   </section>
 
@@ -19,67 +19,24 @@ innerPage: true
     <div class="wrap">
       <div class="content">
         <article class="content-block">
-          <h2>Effective date</h2>
-          <p>Effective date: August 20, 2026</p>
-          <p>Last updated: November 6, 2026</p>
+          <h2>Remove your Tandem credentials</h2>
+          <p>In PumpSync, open Settings, choose Tandem Account, and use Remove Account. Repeat on each device where you connected an account.</p>
         </article>
 
         <article class="content-block">
-          <h2>Delete pump account credentials from the device</h2>
-          <p>In the PumpSync app:</p>
-          {#- Verbatim in-app labels: do not reword without a matching app change. See commit 5ea6b02. #}
-          <ol>
-            <li>Open Settings.</li>
-            <li>Open Tandem Account (in the PumpSync section).</li>
-            <li>Tap Remove Credentials.</li>
-          </ol>
-          <p>Deleting your pump account credentials prevents future syncs until credentials are added again.</p>
+          <h2>Manage Apple Health access and records</h2>
+          <p>In the Health app, open your profile, select Apps under Privacy, and choose PumpSync to manage permissions. Disconnecting PumpSync does not delete records already written to Health. See <a href="https://support.apple.com/en-us/108779">Apple’s guide to managing Health data</a> to remove records you choose.</p>
         </article>
 
         <article class="content-block">
-          <h2>Revoke Apple Health access and delete Health data</h2>
-          <p>Apple Health permissions and any samples PumpSync has already written are controlled by Apple Health, not by PumpSync. Apple documents the current steps for both: see <a href="https://support.apple.com/en-us/108779" target="_blank" rel="noopener noreferrer">Apple Support: view and delete Health data</a>.</p>
-          <p>Deleting PumpSync does not automatically delete samples already written to Apple Health.</p>
+          <h2>Delete the app’s local data</h2>
+          <p>Remove credentials before deleting the app. Choose Delete App to remove its local app data. The Tandem account and Apple Health records are managed separately.</p>
         </article>
 
         <article class="content-block">
-          <h2>Delete PumpSync-hosted backend metadata</h2>
-          <p>The preferred way to request deletion is from the PumpSync app:</p>
-          <ol>
-            <li>Open PumpSync.</li>
-            <li>Open Settings.</li>
-            <li>Open Data Handling.</li>
-            <li>Tap Delete Data Request.</li>
-            <li>Send the prefilled email.</li>
-          </ol>
-          <p>The app includes the PumpSync installation ID needed to locate hosted metadata associated with that app install. Possession of the installation ID is also how deletion requests are verified; no other personal information is needed.</p>
-          <p>If you plan to delete the app, copy your installation ID first. It is stored only on that device and cannot be recovered after the app is deleted.</p>
-          <p>If you cannot send the request from the app, email <a href="mailto:support@ericslutz.dev?subject=DELETION%20REQUEST%20-%20PumpSync%20Support">support@ericslutz.dev</a> with the subject <strong>DELETION REQUEST - PumpSync Support</strong>.</p>
-          <p>Include your PumpSync installation ID. To find it in the app, open Settings, then Developer, then copy the Installation ID.</p>
-          <p>If you already deleted the app and no longer have the installation ID, email the same address anyway. Hosted metadata can be located from App Store subscription records where possible, and requests without an ID are handled on a best-effort basis.</p>
-          <p>{{ claims.doNotSend }}</p>
-          <p>A request identified by your installation ID covers metadata associated with that installation. Subscription entitlement information needed by another installation is preserved. Deletion does not remove another device's metadata or cancel your subscription.</p>
-          <p>Hosted server-side metadata includes subscription entitlement state, installation mappings, renewable device-session records, encrypted App Attest receipts, categorical fraud-risk outcomes, rate-limit events, and sync attempt metadata. Other operational records are described in the <a href="/privacy/">privacy policy</a>.</p>
-          <p>While a deletion request is in progress, a recovery record retains the identifiers and progress needed to finish safely if processing is interrupted. New server-side operations for that installation may be temporarily unavailable until the request completes. Recovery details are removed when deletion finishes.</p>
-          <p>A completed request leaves a minimal audit containing a keyed hash of the installation ID, completion time, outcome, environment, and record counts. It contains no original App Store transaction identifiers or deleted record keys. Completion audits are kept for 30 days and then removed by scheduled cleanup. Scheduled maintenance removes transaction identifiers from older completion audits.</p>
-          <p>A completed deletion request removes the App Attest receipt and risk outcome associated with the deleted hosted key. Outside a deletion request, those records are automatically deleted no later than 30 days after the key becomes inactive.</p>
-          <p>Deletion requests are processed within 30 days, and you will receive a reply confirming when deletion is complete.</p>
-        </article>
-
-        <article class="content-block">
-          <h2>Subscription billing is separate</h2>
-          <p>Requesting data deletion or deleting the app does not cancel a PumpSync subscription.</p>
-          <p>Manage or cancel the subscription in your device's subscription settings or through <a href="https://support.apple.com/HT202039" target="_blank" rel="noopener noreferrer">Apple's manage-subscriptions guide</a>.</p>
-        </article>
-
-        <article class="content-block">
-          <h2>Self-hosted users</h2>
-          <p>{{ claims.selfHostedDeletion }}</p>
-        </article>
-
-        <article class="content-block">
-          <h2>Beta and TestFlight data</h2>
-          <p>For beta and TestFlight builds, PumpSync may reset backend data during testing. Testers can request deletion using the same support path above.</p>
+          <h2>Earlier service-backed versions</h2>
+          <p>The hosted service has been retired. For questions about earlier hosted metadata, use <a href="mailto:support@ericslutz.dev?subject=DELETION%20REQUEST%20-%20PumpSync%20Support">Email Deletion Request</a>. If available, open Settings, then Data Handling, and use Copy Installation ID to include the legacy identifier. {{ claims.doNotSend }}</p>
+          <p>If you operated a self-hosted server, contact its administrator to remove records from that server. For legacy App Store billing, <a href="https://support.apple.com/en-us/118428">manage subscriptions through Apple</a>.</p>
         </article>
       </div>
     </div>

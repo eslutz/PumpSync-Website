@@ -11,7 +11,7 @@ innerPage: true
   <section class="page-hero">
     <div class="wrap">
       <h1>Support</h1>
-      <p>Get help with PumpSync subscriptions, self-hosted backend setup, pump data sync, Apple Health permissions, and privacy or deletion requests.</p>
+      <p>Get help connecting Tandem, syncing to Apple Health, and managing permissions or data.</p>
     </div>
   </section>
 
@@ -29,9 +29,9 @@ innerPage: true
         <article class="content-block">
           <h2>Before reporting a bug</h2>
           <ul>
-            <li>Include the app version, operating system version, device model, and whether you are using PumpSync or a self-hosted backend.</li>
-            <li>Describe the step that failed: subscription restore, backend session, pump account sign-in, pump data sync, or Apple Health write.</li>
-            <li>Include the backend URL only for self-hosted installations where sharing it is safe.</li>
+            <li>Include the app version, operating system version, device model.</li>
+            <li>Describe the step that failed: Tandem sign-in, pump data sync, or Apple Health write.</li>
+            <li>In Settings → Support &amp; Diagnostics, use Copy Support Bundle and review the report before sharing it.</li>
             <li>{{ claims.doNotSend }}</li>
           </ul>
         </article>
@@ -44,15 +44,19 @@ innerPage: true
           </div>
           <div class="faq">
             <h3>Can I try PumpSync without a pump account?</h3>
-            <p>There is currently no supported demo mode in the app. A pump account is required to retrieve real pump data. See the <a href="https://github.com/eslutz/PumpSync/wiki/Demo-Mode" target="_blank" rel="noopener noreferrer">demo mode status</a> for the current limitations.</p>
+            <p>There is currently no supported demo mode in the app. A Tandem account is required to retrieve real pump data.</p>
           </div>
           <div class="faq">
             <h3>Can I inspect pump records without importing them?</h3>
-            <p>Yes. With a connected service and validated pump account, open Settings → Developer → Diagnostics → Inspect source data. Viewing or refreshing these records does not save them to Apple Health or change your import history.</p>
+            <p>Yes. With a validated Tandem account, open Settings → Support &amp; Diagnostics → Inspect source data. Viewing or refreshing these records does not save them to Apple Health or change your import history.</p>
+          </div>
+          <div class="faq">
+            <h3>How do I see older sync attempts?</h3>
+            <p>Open Settings → Sync History and choose 7, 14, or 30 days. The default is 7 days.</p>
           </div>
           <div class="faq">
             <h3>Do I need a PumpSync subscription?</h3>
-            <p>No. PumpSync supports an App Store subscription and a self-hosted path where you point the app at a backend you operate.</p>
+            <p>The direct-client beta is free. The earlier hosted service has been retired.</p>
           </div>
           <div class="faq">
             <h3>Which pump services does PumpSync support?</h3>
@@ -63,12 +67,12 @@ innerPage: true
             <p>{{ claims.keychainStorage }}</p>
           </div>
           <div class="faq">
-            <h3>Does PumpSync keep my pump data on the backend?</h3>
-            <p>No. {{ claims.backendNonPersistence }}</p>
+            <h3>Where does PumpSync process my pump data?</h3>
+            <p>{{ claims.localProcessing }}</p>
           </div>
           <div class="faq">
             <h3>How do I remove data?</h3>
-            <p>See the <a href="/privacy/data-deletion/">data deletion page</a> for pump account credential removal, Apple Health access revocation, hosted metadata deletion, and self-hosted deletion guidance.</p>
+            <p>See the <a href="/privacy/data-deletion/">data deletion page</a> for pump account credential removal, Apple Health access revocation, and help with older service-backed installations.</p>
           </div>
           <div class="faq">
             <h3>Is PumpSync medical advice?</h3>
