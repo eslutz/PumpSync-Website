@@ -35,5 +35,4 @@ Do not add trackers, third-party requests, unpublished download links, credentia
 ## Related Project Guides
 
 - [iOS app](../PumpSync.frontend/AGENTS.md)
-- [Backend](../PumpSync.backend/AGENTS.md)
 - [Wiki](../PumpSync.wiki/AGENTS.md)
