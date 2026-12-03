@@ -14,7 +14,7 @@ npm run lint:html  # validate generated HTML
 npm test           # build, Node tests, and HTML validation
 ```
 
-Use Node 22 or newer. Pushing `main` triggers `.github/workflows/pages.yml`; `src/CNAME` supplies the custom domain.
+Use Node 22.22 or newer (or 24.8+), as `html-validate` 11 requires. Pushing `main` triggers `.github/workflows/pages.yml`; `src/CNAME` supplies the custom domain.
 
 ## Coding Style & Naming Conventions
 
