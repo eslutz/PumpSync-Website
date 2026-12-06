@@ -3,7 +3,7 @@
   "healthkitNoAds": "PumpSync does not use HealthKit data for advertising, marketing, tracking, or data mining.",
   "syncTriggers": "Start a sync with Sync Now. After setup, automatic sync can run when you open the app or when iOS grants background refresh. Automatic sync waits at least one hour after the last successful sync. iOS controls background timing.",
   "keychainStorage": "PumpSync keeps your Tandem credentials in device-only Keychain and sends them directly to Tandem over HTTPS to validate your account, sync, or inspect source records.",
-  "doNotSend": "Do not include pump account passwords or tokens, service tokens, App Store or App Attest receipts, screenshots containing health data, or other sensitive medical details.",
+  "doNotSend": "Do not include Tandem sign-in details, screenshots containing health data, or other sensitive medical details.",
   "supportedSources": "PumpSync supports US and European Tandem Source accounts.",
   "localProcessing": "PumpSync processes pump records in memory on the device and writes permitted samples to Apple Health. Sync and inspection use no PumpSync server."
 }

@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Account and Data Deletion | PumpSync"
-description: "Remove Tandem credentials, manage Apple Health records."
+title: "Data Deletion | PumpSync"
+description: "Remove your saved Tandem sign-in, delete local PumpSync data, and manage Apple Health records."
 canonical: "https://pumpsync.ericslutz.dev/privacy/data-deletion/"
 navCurrent: "data-deletion"
 innerPage: true
@@ -10,8 +10,8 @@ innerPage: true
 <main id="main" class="page-main">
   <section class="page-hero">
     <div class="wrap">
-      <h1>Account and Data Deletion</h1>
-      <p>Manage the credentials and data stored on your device and in Apple Health.</p>
+      <h1>Data Deletion</h1>
+      <p>PumpSync uses your existing Tandem Source account to sync directly on your iPhone.</p>
     </div>
   </section>
 
@@ -19,19 +19,24 @@ innerPage: true
     <div class="wrap">
       <div class="content">
         <article class="content-block">
-          <h2>Remove your Tandem credentials</h2>
-          <p>In PumpSync, open Settings, choose Tandem Account, and use Remove Account. Repeat on each device where you connected an account.</p>
+          <h2>Remove your saved Tandem sign-in</h2>
+          <p>Before deleting the app, open PumpSync and go to <strong>Settings</strong> → <strong>Tandem account</strong> → <strong>Remove account</strong>. Confirm to clear the saved sign-in and stop syncing on that iPhone. Repeat on each iPhone where you signed in. Contact Tandem to manage your Tandem Source account or the data it holds.</p>
+        </article>
+
+        <article class="content-block">
+          <h2>Delete PumpSync and its local data</h2>
+          <p>On your iPhone, touch and hold the PumpSync icon, then tap <strong>Remove App</strong> and <strong>Delete App</strong>. This removes the app and its local settings and sync history.</p>
         </article>
 
         <article class="content-block">
           <h2>Manage Apple Health access and records</h2>
-          <p>In the Health app, open your profile, select Apps under Privacy, and choose PumpSync to manage permissions. Disconnecting PumpSync does not delete records already written to Health. See <a href="https://support.apple.com/en-us/108779">Apple’s guide to managing Health data</a> to remove records you choose.</p>
+          <p>To revoke access while PumpSync is installed, open your profile in the Health app and choose PumpSync from the app list under Privacy.</p>
+          <p>Imported records stay in Apple Health until you delete them there. To remove individual entries, see <a href="https://support.apple.com/guide/iphone/iphe3d379c32/ios">Apple’s guide to viewing and deleting Health data</a>.</p>
         </article>
 
         <article class="content-block">
-          <h2>Delete the app’s local data</h2>
-          <p>Remove credentials before deleting the app. Choose Delete App to remove its local app data. The Tandem account and Apple Health records are managed separately.</p>
-          <p>For help with a deletion request, use the <a href="/support/">support page</a>. {{ claims.doNotSend }}</p>
+          <h2>Get help</h2>
+          <p>If you have questions about removing PumpSync data, visit the <a href="/support/">support page</a>. {{ claims.doNotSend }}</p>
         </article>
       </div>
     </div>
