@@ -577,10 +577,16 @@ h3 {
   border-top: 1px solid var(--line);
   margin-top: 2rem;
   padding-top: 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 350;
 }
 
 .footer-legal p {
   margin: 0.32rem 0;
+}
+
+.footer-legal .footer-copyright {
+  margin-top: 1rem;
 }
 
 @media (max-width: 880px) {
