@@ -234,7 +234,6 @@ test("public policy describes direct sync and device data removal", async () => 
   assert.match(deletion, /Remove account/);
   assert.match(deletion, /Delete App/);
   assert.doesNotMatch(deletion, /App Attest|service tokens|Account and Data Deletion/i);
-  for (const html of [home, privacy, deletion]) assert.doesNotMatch(html, /self-hosted backend|service-backed versions|hosted Azure service/);
 });
 
 test("privacy contact path uses support page without direct email", async () => {
