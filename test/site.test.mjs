@@ -231,6 +231,7 @@ test("public policy describes direct sync and device data removal", async () => 
   assert.match(privacy, /sends them directly to Tandem over HTTPS/);
   assert.match(privacy, /up to 30 days of sync attempt history/);
   assert.match(deletion, /<h1>Data Deletion<\/h1>/);
+  assert.match(deletion, /Tandem account<\/strong> → <strong>Manage connection<\/strong> → <strong>Disconnect Tandem/);
   assert.match(deletion, /Remove account/);
   assert.match(deletion, /Delete App/);
   assert.doesNotMatch(deletion, /App Attest|service tokens|Account and Data Deletion/i);
