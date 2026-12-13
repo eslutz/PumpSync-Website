@@ -398,5 +398,6 @@ test("public pages cover both supported devices and current app actions", async 
   }
   assert.match(support, /Settings → Support and diagnostics → Share support bundle/);
   assert.match(support, /Settings → Show history for/);
-  assert.match(deletion, /Remove unreadable sign-in/);
+  assert.match(deletion, /Check again<\/strong>.*<strong>Remove sign-in<\/strong>.*<strong>Remove<\/strong>/);
+  assert.doesNotMatch(deletion, /Remove unreadable sign-in/);
 });
