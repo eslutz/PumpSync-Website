@@ -368,6 +368,8 @@ test("support and privacy cover local duplicate checks and paused imports", asyn
   assert.match(support, /Reinstalling the app removes the local history/);
   assert.match(support, /Settings → Insulin concentration/);
   assert.match(support, /saved choice is unreadable/);
+  assert.match(support, /pauses imports and source inspection/);
+  assert.match(support, /Tandem Source shows the latest upload from your current pump/);
 });
 
 test("public pages cover both supported devices and current app actions", async () => {
