@@ -344,8 +344,8 @@ test("credential disclosures include validation, sync, and source inspection", a
 test("support describes current inspection access without advertising a demo flow", async () => {
   const support = await page("support/index.html");
   assert.match(support, /currently no supported demo mode in the app/);
-  assert.match(support, /connect your Tandem account and confirm your insulin concentration on the Sync tab/);
-  assert.match(support, /You can do this before your first import/);
+  assert.match(support, /Connect your Tandem account, then open Settings → Insulin concentration/);
+  assert.match(support, /You can inspect records before your first import, even if you haven’t granted Apple Health access/);
   assert.match(support, /Settings → Support and diagnostics → Inspect source data/);
   assert.match(support, /does not save them to Apple Health or change your import history/);
   assert.doesNotMatch(support, /Sample Preview|published demo credentials|demo writes its synthetic|Point the app at the demo server|rollout is pending/);
