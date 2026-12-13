@@ -20,7 +20,7 @@ innerPage: true
         <article class="content-block">
           <h2>Effective date</h2>
           <p>Effective date: August 20, 2026</p>
-          <p>Last updated: December 12, 2026</p>
+          <p>Last updated: December 13, 2026</p>
         </article>
 
         <article class="content-block">
@@ -37,7 +37,8 @@ innerPage: true
         <article class="content-block">
           <h2>Apple Health and local records</h2>
           <p>PumpSync writes insulin and carbohydrate records only with Apple Health permission. {{ claims.healthkitNoAds }}</p>
-          <p>PumpSync stores keyed hashes of record identifiers and import times on your device to help prevent duplicate writes. These hashes remain after you disconnect Tandem. The app retains up to 30 days of sync attempt history and keeps local diagnostic logs. Apple Health manages the samples already written to it.</p>
+          <p>To help prevent duplicates, PumpSync saves import times and keyed hashes of record identifiers on your device. For new imports, a second keyed hash ties each record to its pump assignment. These hashes remain after you disconnect Tandem. Apple Health manages the samples already written to it.</p>
+          <p>PumpSync encrypts your concentration setting, sync details, up to 30 days of sync attempt history, and the app event log. The keys stay in this device’s Keychain and don’t transfer to a new device. The app also keeps local performance reports.</p>
         </article>
 
         <article class="content-block">

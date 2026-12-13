@@ -363,7 +363,13 @@ test("privacy accurately describes inspection memory and background behavior", a
 test("support and privacy cover local duplicate checks and paused imports", async () => {
   const privacy = await page("privacy/index.html");
   const support = await page("support/index.html");
-  assert.match(privacy, /keyed hashes of record identifiers and import times/);
+  assert.match(privacy, /import times and keyed hashes of record identifiers/);
+  assert.match(privacy, /a second keyed hash ties each record to its pump assignment/);
+  assert.match(privacy, /encrypts your concentration setting, sync details, up to 30 days of sync attempt history, and the app event log/);
+  assert.match(privacy, /keys stay in this device’s Keychain and don’t transfer to a new device/);
+  assert.match(support, /Saved data unavailable/);
+  assert.match(support, /restored a backup on a different device/);
+  assert.match(support, /missing after a previous sync/);
   assert.match(privacy, /hashes remain after you disconnect Tandem/);
   assert.match(support, /Keep PumpSync installed/);
   assert.match(support, /Reinstalling the app removes the local history/);
