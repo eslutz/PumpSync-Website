@@ -367,6 +367,15 @@ test("privacy accurately describes inspection memory and background behavior", a
   assert.doesNotMatch(privacy, /cleared when the preview closes|Sample Preview|isolated Keychain namespace|rollout pending/);
 });
 
+test("support explains how one concentration applies across an import", async () => {
+  const support = await page("support/index.html");
+  assert.match(support, /treats the reported insulin amounts as U-100 values/);
+  assert.match(support, /one conversion factor to every insulin record in an import, including older records/);
+  assert.match(support, /import already in progress keeps its starting setting/);
+  assert.match(support, /leaves existing Apple Health records and pump settings unchanged/);
+  assert.match(support, /pump’s instructions for compatible insulin/);
+});
+
 test("support and privacy cover local duplicate checks and paused imports", async () => {
   const privacy = await page("privacy/index.html");
   const support = await page("support/index.html");

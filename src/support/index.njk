@@ -71,6 +71,11 @@ innerPage: true
             <p>Keep PumpSync installed and <a href="mailto:support@ericslutz.dev?subject=PumpSync%20Support">email support</a>. Sync stops before saving more records. Reinstalling the app removes the local history that helps prevent duplicates.</p>
           </div>
           <div class="faq">
+            <h3>How does insulin concentration affect my records?</h3>
+            <p>PumpSync treats the reported insulin amounts as U-100 values. It applies one conversion factor to every insulin record in an import, including older records. Check that the concentration matches the entire date range. If you’re unsure, check with your care team before importing.</p>
+            <p>A change applies to the next import. An import already in progress keeps its starting setting. PumpSync leaves existing Apple Health records and pump settings unchanged. Check your pump’s instructions for compatible insulin.</p>
+          </div>
+          <div class="faq">
             <h3>Why am I being asked to choose my insulin concentration again?</h3>
             <p>Switching accounts clears the previous choice. PumpSync pauses imports and source inspection if the saved choice is unreadable, can’t be linked to your account, or is missing after a previous sync. Select the concentration in your pump on the Sync tab or in Settings → Insulin concentration. This does not change your pump settings.</p>
           </div>
