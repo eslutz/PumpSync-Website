@@ -7,7 +7,6 @@ navCurrent: "support"
 innerPage: true
 ---
 
-<main id="main" class="page-main">
   <section class="page-hero">
     <div class="wrap">
       <h1>Support</h1>
@@ -23,15 +22,15 @@ innerPage: true
           <p>GitHub Issues are the primary support route for reproducible bugs because they keep the investigation easy to track. For questions, feature ideas, or setup discussion, use GitHub Discussions.</p>
           <p class="button-row"><a class="button primary" href="https://github.com/eslutz/PumpSync/issues/new/choose" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a> <a class="button" href="https://github.com/eslutz/PumpSync/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></p>
           <p>Email is available at <a href="mailto:support@ericslutz.dev?subject=PumpSync%20Support">support@ericslutz.dev</a>. Keep the subject <strong>PumpSync Support</strong> so support mail is routed correctly.</p>
-          <p>Use email for privacy questions. To remove data from your iPhone or Apple Health, follow the <a href="/privacy/data-deletion/">data deletion instructions</a>.</p>
+          <p>Use email for privacy questions. To remove data from your device or Apple Health, follow the <a href="/privacy/data-deletion/">data deletion instructions</a>.</p>
         </article>
 
         <article class="content-block">
           <h2>Before reporting a bug</h2>
           <ul>
-            <li>Include the app version, operating system version, device model.</li>
-            <li>Describe the step that failed: Tandem sign-in, pump data sync, or Apple Health write.</li>
-            <li>In Settings → Support &amp; Diagnostics, use Copy Support Bundle and review the report before sharing it.</li>
+            <li>Include the app version, operating system version and device model.</li>
+            <li>Say whether the problem occurred during sign-in, download or saving to Apple Health.</li>
+            <li>For a diagnostic report, choose Settings → Support and diagnostics → Share support bundle. Save a copy and review it before sharing. Keep support bundles out of public issues.</li>
             <li>{{ claims.doNotSend }}</li>
           </ul>
         </article>
@@ -48,15 +47,15 @@ innerPage: true
           </div>
           <div class="faq">
             <h3>Can I inspect pump records without importing them?</h3>
-            <p>Yes. With a validated Tandem account, open Settings → Support &amp; Diagnostics → Inspect source data. Viewing or refreshing these records does not save them to Apple Health or change your import history.</p>
+            <p>Yes. With a validated Tandem account, open Settings → Support and diagnostics → Inspect source data. Viewing or refreshing these records does not save them to Apple Health or change your import history.</p>
           </div>
           <div class="faq">
             <h3>How do I see older sync attempts?</h3>
-            <p>Open Settings → Sync History and choose 7, 14, or 30 days. The default is 7 days.</p>
+            <p>Use the menu next to History on the Sync tab or open Settings → Show history for. Choose 7, 14 or 30 days. The default is 7 days.</p>
           </div>
           <div class="faq">
-            <h3>Do I need a PumpSync subscription?</h3>
-            <p>The direct-client beta is free.</p>
+            <h3>What does Duplicates skipped mean?</h3>
+            <p>PumpSync skips repeated records and records it previously imported. It does not read Apple Health to check whether those records are still there.</p>
           </div>
           <div class="faq">
             <h3>Which pump services does PumpSync support?</h3>
@@ -82,4 +81,3 @@ innerPage: true
       </div>
     </div>
   </section>
-</main>

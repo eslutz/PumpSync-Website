@@ -55,7 +55,9 @@
       </nav>
     </header>
 
+    <main id="main" tabindex="-1"{% if innerPage %} class="page-main"{% endif %}>
 {{ content | safe }}
+    </main>
 
     <footer class="site-footer">
       <nav class="footer-groups" aria-label="Footer">

@@ -35,7 +35,7 @@ test("required public routes render", async () => {
 
   for (const route of routes) {
     const html = await page(route);
-    assert.match(html, /<main id="main"/, `${route} should include main content`);
+    assert.match(html, /<main id="main" tabindex="-1"/, `${route} should include main content`);
   }
 });
 
@@ -280,9 +280,7 @@ test("canonical policy claims render from shared data on required pages", async 
 });
 
 test("rendered pages avoid version-pinned platform references", async () => {
-  // Deliberate editorial policy, not a bug guard: naming iOS/iPhone is fine
-  // (it is the only supported frontend), but version-pinned references go
-  // stale with each OS release, so they stay out of published copy.
+  // Version numbers go stale with each iOS and iPadOS release.
   const routes = [
     "index.html",
     "support/index.html",
@@ -331,7 +329,7 @@ test("support describes current inspection access without advertising a demo flo
   const support = await page("support/index.html");
   assert.match(support, /currently no supported demo mode in the app/);
   assert.match(support, /validated Tandem account/);
-  assert.match(support, /Settings → Support &amp; Diagnostics → Inspect source data/);
+  assert.match(support, /Settings → Support and diagnostics → Inspect source data/);
   assert.match(support, /does not save them to Apple Health or change your import history/);
   assert.doesNotMatch(support, /Sample Preview|published demo credentials|demo writes its synthetic|Point the app at the demo server|rollout is pending/);
 });
@@ -343,4 +341,25 @@ test("privacy accurately describes inspection memory and background behavior", a
   assert.match(privacy, /unfinished requests are cancelled/i);
   assert.match(privacy, /current connection and pump account before displaying them again/);
   assert.doesNotMatch(privacy, /cleared when the preview closes|Sample Preview|isolated Keychain namespace|rollout pending/);
+});
+
+test("public pages cover both supported devices and current app actions", async () => {
+  const home = await page("index.html");
+  const support = await page("support/index.html");
+  const deletion = await page("privacy/data-deletion/index.html");
+  const access = await page("accessibility/index.html");
+  const metadata = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+
+  assert.deepEqual(metadata.operatingSystem, ["iOS", "iPadOS"]);
+  for (const html of [home, access, deletion]) {
+    assert.match(html, /iPhone and iPad|iPhone or iPad/);
+  }
+  for (const html of [home, support]) {
+    assert.match(html, /Start first import/);
+    assert.match(html, /Sync now/);
+    assert.doesNotMatch(html, /direct-client beta|Copy Support Bundle|Settings → Sync History/);
+  }
+  assert.match(support, /Settings → Support and diagnostics → Share support bundle/);
+  assert.match(support, /Settings → Show history for/);
+  assert.match(deletion, /Remove unreadable sign-in/);
 });

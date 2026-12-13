@@ -8,22 +8,23 @@ structuredData:
   "@context": "https://schema.org"
   "@type": "MobileApplication"
   name: "PumpSync"
-  operatingSystem: "iOS"
+  operatingSystem:
+    - iOS
+    - iPadOS
   applicationCategory: "HealthApplication"
   url: "https://pumpsync.ericslutz.dev/"
-  description: "A privacy-first iPhone app that syncs insulin and carbohydrate records from your pump account into Apple Health. The app connects directly to Tandem Source."
+  description: "PumpSync copies insulin and carbohydrate records from Tandem Source to Apple Health on iPhone and iPad."
   author:
     "@type": "Person"
     name: "Eric Slutz"
     url: "https://ericslutz.dev"
 ---
 
-<main id="main">
   <section class="hero" aria-label="PumpSync overview">
     <div class="hero-content">
       <div>
-        <h1>PumpSync</h1>
-        <p class="lead">A privacy-first iPhone app that copies insulin and carbohydrate records from your pump account into Apple Health — without keeping your login or your health data on a server.</p>
+        <h1>Pump<wbr>Sync</h1>
+        <p class="lead">Copy insulin and carbohydrate records from Tandem Source to Apple Health on your iPhone or iPad. Your device connects directly to Tandem.</p>
         <div class="hero-actions">
           <a class="button primary" href="/support/">Get support</a>
           <a class="button secondary" href="/privacy/">Read privacy details</a>
@@ -31,7 +32,7 @@ structuredData:
       </div>
       <div class="sync-card" role="group" aria-label="PumpSync data flow">
         <div class="sync-card-header">
-          <strong>Sync model</strong>
+          <strong>How sync works</strong>
           <span class="status-dot" aria-hidden="true"></span>
         </div>
         <ol class="sync-list">
@@ -64,13 +65,13 @@ structuredData:
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Built for controlled health-data portability.</h2>
+        <h2>You choose what to import</h2>
         <p>{{ claims.supportedSources }} {{ claims.syncTriggers }}</p>
       </div>
       <div class="feature-grid">
         <article class="feature">
           <h3>Direct connection to Tandem</h3>
-          <p>The direct-client beta is free and uses your Tandem account.</p>
+          <p>Sign in with your Tandem Source account. PumpSync finds your account’s region automatically.</p>
         </article>
         <article class="feature">
           <h3>Device-only credentials</h3>
@@ -85,7 +86,7 @@ structuredData:
           <p>{{ claims.healthkitNoAds }}</p>
         </article>
         <article class="feature">
-          <h3>Processed, then discarded</h3>
+          <h3>On-device processing</h3>
           <p>{{ claims.localProcessing }}</p>
         </article>
         <article class="feature">
@@ -108,4 +109,3 @@ structuredData:
       </div>
     </div>
   </section>
-</main>

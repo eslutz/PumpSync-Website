@@ -1,7 +1,7 @@
 {
   "medicalDisclaimer": "PumpSync is not a medical device and does not provide medical advice, diagnosis, treatment, or dosing recommendations.",
   "healthkitNoAds": "PumpSync does not use HealthKit data for advertising, marketing, tracking, or data mining.",
-  "syncTriggers": "Start a sync with Sync Now. After setup, automatic sync can run when you open the app or when iOS grants background refresh. Automatic sync waits at least one hour after the last successful sync. iOS controls background timing.",
+  "syncTriggers": "Choose how much history to include and tap Start first import. After it succeeds, you can tap Sync now or let PumpSync check when you open the app or your device allows background refresh. Automatic checks wait at least an hour after a successful sync.",
   "keychainStorage": "PumpSync keeps your Tandem credentials in device-only Keychain and sends them directly to Tandem over HTTPS to validate your account, sync, or inspect source records.",
   "doNotSend": "Do not include Tandem sign-in details, screenshots containing health data, or other sensitive medical details.",
   "supportedSources": "PumpSync supports US and European Tandem Source accounts.",
