@@ -398,7 +398,13 @@ test("support and privacy cover local duplicate checks and paused imports", asyn
   assert.match(support, /saved choice is unreadable/);
   assert.match(support, /linked to your account/);
   assert.match(support, /pauses imports and source inspection/);
+});
+
+test("support explains which pump supplies records after a replacement", async () => {
+  const support = await page("support/index.html");
   assert.match(support, /Tandem Source shows the latest upload from your current pump/);
+  assert.match(support, /only the pump with the most recent activity in Tandem Source/);
+  assert.match(support, /Check Tandem Source for records from your previous pump/);
 });
 
 test("public pages cover both supported devices and current app actions", async () => {
