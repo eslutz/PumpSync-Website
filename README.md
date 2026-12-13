@@ -51,4 +51,4 @@ The test command builds the site and verifies required routes, canonical URLs, n
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/pages.yml`, which builds the site with Eleventy and deploys `_site/` to GitHub Pages. The custom domain `pumpsync.ericslutz.dev` is configured in GitHub Pages and emitted through `src/CNAME`.
+Pushing to `main` triggers `.github/workflows/pages.yml`, which builds and tests the site with read-only access. A separate job deploys the validated `_site/` artifact to GitHub Pages. The upload includes `.nojekyll` and rejects other hidden entries and linked files. The custom domain `pumpsync.ericslutz.dev` is configured in GitHub Pages and emitted through `src/CNAME`.

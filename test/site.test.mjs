@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { lstat, readdir, readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
 import test from "node:test";
 
 const siteUrl = "https://pumpsync.ericslutz.dev";
@@ -21,6 +22,21 @@ function requiredBlock(pageHtml, pattern, label) {
   assert.ok(match, `${label} should render`);
   return match[1];
 }
+
+test("the Pages upload contains no linked files or unexpected hidden content", async () => {
+  const output = await readdir("_site", { recursive: true, withFileTypes: true });
+  const hidden = [];
+  for (const entry of output) {
+    const path = relative("_site", join(entry.parentPath, entry.name));
+    assert.ok(entry.isFile() || entry.isDirectory(), "Unexpected file type at " + path);
+    if (entry.isFile()) {
+      assert.equal((await lstat(join("_site", path))).nlink, 1, "Unexpected hard link at " + path);
+    }
+    if (entry.name.startsWith(".")) hidden.push(path);
+  }
+  assert.deepEqual(hidden, [".nojekyll"]);
+  assert.equal((await page("CNAME")).trim(), new URL(siteUrl).hostname);
+});
 
 test("required public routes render", async () => {
   const routes = [
