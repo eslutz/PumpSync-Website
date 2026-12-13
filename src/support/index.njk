@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Support | PumpSync"
-description: "Get help with PumpSync: GitHub Issues, Discussions, and email routes, bug reporting guidance, and answers about syncing, hosting, and data removal."
+description: "Get help with Tandem sign-in, Apple Health permissions, paused imports, duplicate records, and removing data from PumpSync."
 canonical: "https://pumpsync.ericslutz.dev/support/"
 navCurrent: "support"
 innerPage: true
@@ -56,6 +56,14 @@ innerPage: true
           <div class="faq">
             <h3>What does Duplicates skipped mean?</h3>
             <p>PumpSync skips repeated records and records it previously imported. It does not read Apple Health to check whether those records are still there.</p>
+          </div>
+          <div class="faq">
+            <h3>What if PumpSync can’t verify which records it saved?</h3>
+            <p>Keep PumpSync installed and <a href="mailto:support@ericslutz.dev?subject=PumpSync%20Support">email support</a>. Sync stops before saving more records. Reinstalling the app removes the local history that helps prevent duplicates.</p>
+          </div>
+          <div class="faq">
+            <h3>Why am I being asked to choose my insulin concentration again?</h3>
+            <p>Switching accounts clears the previous choice. If the saved choice is unreadable, PumpSync also pauses imports. Select the concentration in your pump on the Sync tab or in Settings → Insulin concentration. This does not change your pump settings.</p>
           </div>
           <div class="faq">
             <h3>Which pump services does PumpSync support?</h3>

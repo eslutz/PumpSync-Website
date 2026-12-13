@@ -359,6 +359,17 @@ test("privacy accurately describes inspection memory and background behavior", a
   assert.doesNotMatch(privacy, /cleared when the preview closes|Sample Preview|isolated Keychain namespace|rollout pending/);
 });
 
+test("support and privacy cover local duplicate checks and paused imports", async () => {
+  const privacy = await page("privacy/index.html");
+  const support = await page("support/index.html");
+  assert.match(privacy, /keyed hashes of record identifiers and import times/);
+  assert.match(privacy, /hashes remain after you disconnect Tandem/);
+  assert.match(support, /Keep PumpSync installed/);
+  assert.match(support, /Reinstalling the app removes the local history/);
+  assert.match(support, /Settings → Insulin concentration/);
+  assert.match(support, /saved choice is unreadable/);
+});
+
 test("public pages cover both supported devices and current app actions", async () => {
   const home = await page("index.html");
   const support = await page("support/index.html");
