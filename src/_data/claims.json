@@ -3,6 +3,7 @@
   "healthkitNoAds": "PumpSync does not use HealthKit data for advertising, marketing, tracking, or data mining.",
   "syncTriggers": "Choose how much history to include and tap Start first import. After it succeeds, you can tap Sync now or let PumpSync check when you open the app or your device allows background refresh. Automatic checks wait at least an hour after a successful sync.",
   "keychainStorage": "PumpSync keeps your Tandem credentials in device-only Keychain and sends them directly to Tandem over HTTPS to validate your account, sync, or inspect source records.",
+  "regionalSignIn": "When you connect or switch accounts, PumpSync can try both US and EU servers at Tandem. Your device’s region determines which one it tries first. If Tandem rejects your sign-in, PumpSync tries the other region with the same email and password. Sync uses the saved region.",
   "doNotSend": "Do not include Tandem sign-in details, screenshots containing health data, or other sensitive medical details.",
   "supportedSources": "PumpSync supports US and European Tandem Source accounts.",
   "localProcessing": "PumpSync processes pump records in memory on the device and writes permitted samples to Apple Health. Sync and inspection use no PumpSync server."

@@ -275,12 +275,9 @@ test("support email links use request-specific subjects", async () => {
 test("canonical policy claims render from shared data on required pages", async () => {
   const claims = JSON.parse(await readFile("src/_data/claims.json", "utf8"));
   const requirements = {
-    // supportedSources is the only place the site states which pump services
-    // work. The rest of the copy is deliberately vendor-neutral, so if this
-    // sentence stops rendering, nothing else says it.
     "index.html": ["medicalDisclaimer", "healthkitNoAds", "supportedSources"],
-    "support/index.html": ["syncTriggers", "keychainStorage", "localProcessing", "medicalDisclaimer", "doNotSend", "supportedSources"],
-    "privacy/index.html": ["syncTriggers", "keychainStorage", "localProcessing", "healthkitNoAds", "medicalDisclaimer"],
+    "support/index.html": ["syncTriggers", "keychainStorage", "regionalSignIn", "localProcessing", "medicalDisclaimer", "doNotSend", "supportedSources"],
+    "privacy/index.html": ["syncTriggers", "keychainStorage", "regionalSignIn", "localProcessing", "healthkitNoAds", "medicalDisclaimer"],
     "terms/index.html": ["syncTriggers"],
     "privacy/data-deletion/index.html": ["doNotSend"],
     "accessibility/index.html": ["doNotSend"],
@@ -338,6 +335,16 @@ test("credential disclosures include validation, sync, and source inspection", a
   assert.match(home, /directly to Tandem over HTTPS to validate your account, sync, or inspect source records/);
   for (const html of [privacy, home]) {
     assert.doesNotMatch(html, /credentials[^<]*only during an active HTTPS sync request/i);
+  }
+});
+
+test("new account sign-in can try both regions but sync uses the saved one", async () => {
+  for (const route of ["privacy/index.html", "support/index.html"]) {
+    const html = await page(route);
+    assert.match(html, /US and EU servers/);
+    assert.match(html, /rejects your sign-in/);
+    assert.match(html, /same email and password/);
+    assert.match(html, /Sync uses the saved region/);
   }
 });
 
