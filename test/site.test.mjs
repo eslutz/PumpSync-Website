@@ -242,9 +242,10 @@ test("privacy and support pages link to public data deletion instructions", asyn
 test("public policy describes direct sync and device data removal", async () => {
   const privacy = await page("privacy/index.html");
   const deletion = await page("privacy/data-deletion/index.html");
-  const home = await page("index.html");
 
   assert.match(privacy, /sends them directly to Tandem over HTTPS/);
+  assert.match(privacy, /identifiers based on pump events to help Apple Health recognize repeat imports/);
+  assert.match(privacy, /Insulin records also indicate basal or bolus delivery/);
   assert.match(privacy, /up to 30 days of sync attempt history/);
   assert.match(deletion, /<h1>Data Deletion<\/h1>/);
   assert.match(deletion, /Tandem account<\/strong> → <strong>Manage connection<\/strong> → <strong>Disconnect Tandem/);

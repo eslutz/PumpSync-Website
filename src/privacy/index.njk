@@ -37,8 +37,8 @@ innerPage: true
 
         <article class="content-block">
           <h2>Apple Health and local records</h2>
-          <p>PumpSync writes insulin and carbohydrate records only with Apple Health permission. {{ claims.healthkitNoAds }}</p>
-          <p>To help prevent duplicates, PumpSync saves import times and keyed hashes of record identifiers on your device. For new imports, a second keyed hash ties each record to its pump assignment and type. PumpSync checks for changes using a keyed hash of the reported amount, unit and duration. The duplicate history stores no readable amounts or pump identifiers. These hashes remain after you disconnect Tandem. Apple Health manages the samples already written to it.</p>
+          <p>PumpSync writes insulin and carbohydrate records only with Apple Health permission. Each record includes identifiers based on pump events to help Apple Health recognize repeat imports. Insulin records also indicate basal or bolus delivery. {{ claims.healthkitNoAds }}</p>
+          <p>To help prevent duplicates, PumpSync saves import times and keyed hashes of record identifiers on your device. For new imports, a second keyed hash ties each record to its pump assignment and type. PumpSync checks for changes using a keyed hash of the reported amount, unit and duration. The local duplicate history stores no readable amounts or pump identifiers. These hashes remain after you disconnect Tandem. Apple Health manages the samples already written to it.</p>
           <p>PumpSync encrypts your concentration setting, sync details, up to 30 days of sync attempt history, and the app event log. The keys stay in this device’s Keychain and don’t transfer to a new device. The app also keeps local performance reports.</p>
         </article>
 
