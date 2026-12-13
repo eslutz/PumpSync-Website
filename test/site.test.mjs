@@ -372,6 +372,10 @@ test("support and privacy cover local duplicate checks and paused imports", asyn
   const support = await page("support/index.html");
   assert.match(privacy, /import times and keyed hashes of record identifiers/);
   assert.match(privacy, /a second keyed hash ties each record to its pump assignment/);
+  assert.match(privacy, /keyed hash of the reported amount, unit and duration/);
+  assert.match(privacy, /duplicate history stores no readable amounts or pump identifiers/);
+  assert.match(support, /same basal interval after a time zone change/);
+  assert.match(support, /reported amount or duration changes/);
   assert.match(privacy, /encrypts your concentration setting, sync details, up to 30 days of sync attempt history, and the app event log/);
   assert.match(privacy, /keys stay in this device’s Keychain and don’t transfer to a new device/);
   assert.match(support, /Saved data unavailable/);
