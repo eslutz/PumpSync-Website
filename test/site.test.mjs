@@ -293,7 +293,7 @@ test("canonical policy claims render from shared data on required pages", async 
   }
 });
 
-test("rendered pages avoid version-pinned platform references", async () => {
+test("rendered pages use public product names and avoid pinned OS versions", async () => {
   // Version numbers go stale with each iOS and iPadOS release.
   const routes = [
     "index.html",
@@ -308,6 +308,7 @@ test("rendered pages avoid version-pinned platform references", async () => {
   for (const route of routes) {
     const html = await page(route);
     assert.doesNotMatch(html, /iOS \d|iPadOS \d|watchOS \d|macOS \d|In iOS:/);
+    assert.doesNotMatch(html, /\bHealthKit\b/, `Use Apple Health in public copy on ${route}`);
   }
 });
 
